@@ -1,0 +1,10 @@
+[Unit]
+Description=sync PHC with system clock (grandmaster)
+[Service]
+Type=simple
+#ExecStart=/usr/sbin/phc2sys -s CLOCK_REALTIME -c eth0 -O 0 --step_threshold=0.5
+ExecStart=taskset -c 0 /usr/sbin/phc2sys -s CLOCK_REALTIME -c eth0 -O 0 --step_threshold=0.5
+Restart=always
+RestartSec=3
+[Install]
+WantedBy=multi-user.target

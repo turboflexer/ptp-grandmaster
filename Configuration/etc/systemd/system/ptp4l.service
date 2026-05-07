@@ -1,0 +1,12 @@
+[Unit]
+Description=Precision Time Protocol (PTP) service (Grandmaster)
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+ExecStart=/usr/sbin/ptp4l -f /etc/linuxptp/ptp4l.conf -i eth0 -m
+Restart=always
+RestartSec=3
+CPUAffinity=3
+[Install]
+WantedBy=multi-user.target
