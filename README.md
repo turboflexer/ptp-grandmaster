@@ -1,3 +1,5 @@
+![enclosure](img/enclosure.jpg){width=75%}
+
 ### Configuration files
 - chrony : `/etc/chrony/chrony.conf`
 - gpsd : `/etc/default/gpsd`
@@ -17,3 +19,6 @@ sudo apt install chrony gpsd linuxptp
 ```bash
 sudo systemctl enable --now ptp_nic_coalesce.service ptp4l.service phc2sys.service
 ```
+
+### 3D printed enclosure
+The design is based on: https://learn.adafruit.com/pi-5-case/cad-files.
